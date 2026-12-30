@@ -27,3 +27,19 @@ dialog{color:inherit;border:none;border-radius:23px;width:min(450px,94%);padding
 .empty{grid-row:span 65}
 @media(max-width:1020px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){#cards{display:block}.card{margin-bottom:15px;padding:17px}.info strong{font-size:19px}.offer{min-height:48px}}
+nav a[href="#cara-pesan"]{color:inherit}
+nav a[href="#cara-pesan"]:hover{color:#bc456b}
+#cara-pesan{margin-top:30px;scroll-margin:20px}
+#cara-pesan h2{font-size:29px}
+#cara-pesan ol{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0;padding:20px 0;border:1px solid #efd6de;background:#fff3f6;border-radius:19px;list-style:none;counter-reset:steps}
+#cara-pesan li{display:flex;align-items:start;gap:12px;padding:0 22px;margin:0;line-height:1.4;counter-increment:steps}
+#cara-pesan li+li{border-left:1px dashed #dfaabe}
+#cara-pesan li:before{content:counter(steps);flex:none;background:#f7c9d7;color:#833553;border-radius:50%;font:bold 17px/34px Georgia;width:34px;text-align:center}
+#cara-pesan b{font-size:16px}
+#cara-pesan p{color:#70525b;font-size:14px;line-height:1.5;margin:4px 0 0}
+@media(max-width:800px){#cara-pesan ol{grid-template-columns:1fr;padding:0 17px}#cara-pesan li{padding:15px 0}#cara-pesan li+li{border-left:0;border-top:1px dashed #dfaabe}#cara-pesan h2{font-size:26px}}
+dialog .row{position:sticky;top:-1px;z-index:1;background:white;padding:6px 0}
+dialog .line span{min-width:0;overflow-wrap:anywhere}
+dialog .line button{min-width:34px;min-height:38px}
+dialog textarea{font:inherit;padding:8px;border:1px solid #d691a9;border-radius:8px}
+@media(max-width:380px){.offer{gap:5px}.offer em{margin:2px 0;display:block}.card{padding:14px}.bag{padding:9px}.brand{letter-spacing:1px}.bar{gap:5px}.line{gap:5px}}
