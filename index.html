@@ -1,0 +1,21 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Warung Online Ninaaa • Katalog Aplikasi</title><link rel=stylesheet href=style.css>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="bow" fill="#f3a9bf" stroke="#7b414f" stroke-width=".85"><path d="M11 12Q8 19 3 20L7 21 8 24Q12 19 12 13Q14 21 19 23L19 20 23 19Q16 17 14 11Z"/><path d="M11 9Q2 -2 1 6L1 11Q1 17 11 12L13 12Q24 17 23 10L22 5Q20 -1 13 9Z"/><path d="M4 8L11 11M20 8L13 11"/><circle cx="12" cy="10" r="2.6"/></g>
+<path id="bag" d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 018 0v4"/>
+<path id="heart" d="M12 21C-6 10 5 -2 12 6C19 -2 30 10 12 21Z"/>
+<path id="search" d="M21 21l-5-5m2-6a8 8 0 11-16 0 8 8 0 1116 0"/>
+<path id="tag" d="M3 3h9l10 10-9 9L3 12Z M8 8h.1" />
+<path id="plus" d="M5 12h14M12 5v14"/><path id="close" d="M5 5l14 14M5 19L19 5"/>
+<path id="grid" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+<path id="play" d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3z"/>
+<path id="music" d="M9 18V6l12-3v12M9 18a3 3 0 11-6 0 3 3 0 016 0M21 15a3 3 0 11-6 0 3 3 0 016 0"/>
+<path id="pen" d="M3 21l2-6L17 3q1-1 2 0l2 2q1 1 0 2L9 19ZM14 6l4 4"/>
+<path id="spark" d="M10 4Q11 13 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1v6M16 4h6"/>
+</defs></svg>
+<header><div class="wrap bar"><a href="#" class=brand><svg viewBox="0 0 24 24"><use href="#bow"/></svg><span>Warung Online<b>Ninaaa</b></span></a><nav><a href="#katalog" onclick="reset()">Katalog</a><button onclick="promo()">Promo</button><button onclick="guide()">Cara Pesan</button></nav><button class=bag onclick="basket()"><svg viewBox="0 0 24 24"><use href="#bag"/></svg>Keranjang <b id=count>0</b></button></div></header>
+<main class=wrap>
+<section class=hero><div class=copy><div class=kicker>✦ &nbsp; WARUNG ONLINE NINAAA &nbsp; ✦</div><h1>Aplikasi Premium,<br><i>Harga Manis</i> <svg viewBox="0 0 58 52"><path d="M25 45C-18 8 14 -6 24 19C45 -15 67 11 25 45M35 45l14-6M37 49l10 1" stroke="#c8567e" stroke-width="3.6"/></svg></h1><button class=primary onclick="promo()"><svg viewBox="0 0 24 24"><use href="#tag"/></svg>Lihat Promo Akhir Tahun</button></div>
+<figure><img src=carmen.webp alt="Kolase Carmen Lucky Girl, Hearts2Hearts"><svg viewBox="0 0 24 24"><use href="#bow"/></svg></figure></section>
+<section id=katalog><div class=row><h2>Katalog Aplikasi <em>✦</em></h2><label><svg viewBox="0 0 24 24"><use href="#search"/></svg><input type=search placeholder="Cari aplikasi..." aria-label="Cari aplikasi" id=q></label></div><div id=filters></div><div id=cards></div></section></main>
+<footer>♡ &nbsp; Warung Online Ninaaa &nbsp; ♡</footer>
+<dialog id=modal></dialog><script src=app.js></script></html>
