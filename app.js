@@ -18,15 +18,29 @@ const data=[
 ['Prime Video',1,'#118ada','<span style="font-size:16px">prime</span>','Private|1b11!',''],
 ['LokLok',1,'#2a2937','<span style="color:#ffc734">▶</span>','Sharing Basic|1b44!','']
 ].map(([name,cat,bg,logo,raw,note],id)=>({name,cat,bg,logo,note,id,p:raw.split(';').flatMap(g=>{let [label,v]=g.split('|');return v.split(' ').map(x=>{let [,n,d,c]=x.match(/(\d+)([hbtl])([\d.]+)/);return {title:label+' · '+(d=='l'?'Lifetime':n+' '+({h:'hari',b:'bulan',t:'tahun'})[d]),price:+c*1000,deal:x.endsWith('!'),ask:x.endsWith('?')}})})}))
-function read(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch{return []}}
-let fav=read('nina-fav'),cart=read('nina-cart'),cat=0
+function readFavorites(){
+ try{
+  const stored=JSON.parse(localStorage.getItem('nina-fav'))
+  return Array.isArray(stored)?[...new Set(stored.filter(id=>Number.isInteger(id)&&data[id]))]:[]
+ }catch{return []}
+}
+let fav=readFavorites(),cart=[],cat=0
 const modal=$('modal'),q=$('q')
-function save(){ $('count').textContent=cart.reduce((a,b)=>a+b.qty,0);try{localStorage.setItem('nina-fav',JSON.stringify(fav));localStorage.setItem('nina-cart',JSON.stringify(cart))}catch{}}
-function toggle(id){fav=fav.includes(id)?fav.filter(i=>i!=id):fav.concat(id);render()}
-function reset(){q.value='';render(0)}
+function save(){ $('count').textContent=cart.reduce((a,b)=>a+b.qty,0) }
+function toggle(id){
+ fav=fav.includes(id)?fav.filter(i=>i!==id):fav.concat(id)
+ try{localStorage.setItem('nina-fav',JSON.stringify(fav))}catch{}
+ render()
+}
+window.addEventListener('storage',e=>{
+ if(e.key==='nina-fav'||e.key===null){fav=readFavorites();render()}
+})
+function reset(){designer=false;q.value='';render(0)}
 function promo(){q.value='';render(5);$('katalog').scrollIntoView({behavior:'smooth'})}
 function fit(){
- document.querySelectorAll('.card').forEach(el=>el.style.gridRowEnd='span '+Math.ceil((el.offsetHeight+18)/4))
+ const cards=[...document.querySelectorAll('.card')]
+ const spans=cards.map(el=>Math.ceil((el.getBoundingClientRect().height+18)/4))
+ cards.forEach((el,i)=>el.style.gridRowEnd='span '+spans[i])
 }
 window.addEventListener('resize',fit)
 function render(c=cat){
@@ -38,8 +52,7 @@ let liked=fav.includes(a.id)
 return card(a,liked)
 }).join('')||'<div class=empty>'+(!fav.length&&cat===6?'Ketuk ikon hati untuk menyimpan aplikasi favorit.':'Aplikasi tidak ditemukan.')+'<button class=back onclick="reset()">Lihat semua aplikasi</button></div>')
 }
-function show(title,content){modal.innerHTML='<div class=row><h2>'+title+'</h2><button class=close aria-label=Tutup onclick="modal.close()">'+icon('close')+'</button></div>'+content;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function guide(){show('Cara Pesan','<ol><li>Pilih aplikasi, jenis akun, dan durasi paket.</li><li>Tekan tombol + di samping harga untuk memasukkan paket ke keranjang. Periksa totalnya.</li><li>Salin pesanan lalu kirim melalui chat ke penjual untuk memastikan stok, harga, dan pembayaran.</li></ol><button class="primary wide" onclick="modal.close();reset();location.hash=\'katalog\'">Buka katalog</button>')}
+function show(title,content){const y=modal.open?modal.scrollTop:0;modal.innerHTML='<div class=row><h2>'+title+'</h2><button class=close aria-label=Tutup onclick="modal.close()">'+icon('close')+'</button></div>'+content;if(!modal.open)modal.showModal();modal.scrollTop=y}
 let designer=false
 function card(a,liked){
  const id=a.id
@@ -60,7 +73,7 @@ function card(a,liked){
   return '<h3>'+kind+'</h3>'+lines
  }).join('')
  return `<article class=card><button class="fav ${liked?'on':''}" aria-pressed="${liked}" aria-label="Favorit ${a.name}" onclick="toggle(${id})">${icon('heart')}</button><div class=info><div aria-hidden=true class=logo style="background:${a.bg}">${a.logo}</div><div><strong>${a.name}</strong><small>${cats[a.cat]}</small></div></div>
- ${id===2?'<label class=designer><input type=checkbox '+(designer?'checked':'')+' onchange="designer=this.checked;render()">Tambahan Designer (+Rp1.500)</label>':''}
+ ${id===2?'<label class=designer><input type=checkbox autocomplete=off '+(designer?'checked':'')+' onchange="designer=this.checked;render()">Tambahan Designer (+Rp1.500)</label>':''}
  ${rows}${a.note?'<p class=note>'+a.note+'</p>':''}</article>`
 }
 function addPack(id,sel){
@@ -72,5 +85,15 @@ function change(i,n){cart[i].qty+=n;cart=cart.filter(x=>x.qty>0);basket()}
 function basket(){save();let total=rp(cart.reduce((s,x)=>s+x.price*x.qty,0))
 show('Keranjang',cart.map((x,i)=>'<div class=line><span id="item'+i+'"></span><button aria-label="Kurangi jumlah" onclick="change('+i+',-1)">−</button>'+x.qty+'<button aria-label="Tambah jumlah" onclick="change('+i+',1)">+</button></div>').join('')+(cart.length?'<div class=line>Total sementara <b>'+total+'</b></div><p>Salin dan kirim lewat chat ke penjual untuk konfirmasi harga dan stok.</p><button class="primary wide" id=copy>Salin Pesanan</button>':'<p>Keranjang masih kosong.</p>')+'<button class="back wide" onclick="modal.close()">Lanjut Belanja</button>')
 cart.forEach((x,i)=>{$('item'+i).textContent=x.title+' — '+rp(x.price*x.qty)})
-if(cart.length)$('copy').onclick=async()=>{let msg='Halo Ninaaa, aku mau pesan\n'+cart.map(x=>x.qty+' × '+x.title+' — '+rp(x.qty*x.price)).join('\n')+'\nTotal sementara '+total+'\nBoleh konfirmasi harga dan stoknya?';try{await navigator.clipboard.writeText(msg);$('copy').textContent='Tersalin! Tempel di chat penjual'}catch{let t=document.createElement('textarea');t.value=msg;$('copy').replaceWith(t);t.select()}}}
-q.oninput=()=>render();render()
+if(cart.length)$('copy').onclick=async(event)=>{const button=event.currentTarget;let msg='Halo Ninaaa, aku mau pesan\n'+cart.map(x=>x.qty+' × '+x.title+' — '+rp(x.qty*x.price)).join('\n')+'\nTotal sementara '+total+'\nBoleh konfirmasi harga dan stoknya?';try{await navigator.clipboard.writeText(msg);button.textContent='Tersalin! Tempel di chat penjual'}catch{if(!button.isConnected||!modal.open)return
+ const t=document.createElement('textarea'),help=document.createElement('p')
+ help.textContent='Salin otomatis tidak tersedia. Salin teks di bawah ini secara manual.'
+ t.value=msg;t.readOnly=true;t.setAttribute('aria-label','Teks pesanan')
+ button.replaceWith(help,t);t.focus();t.select()}}}
+try{localStorage.removeItem('nina-cart')}catch{}
+q.oninput=()=>render()
+reset()
+window.addEventListener('pageshow',event=>{
+ if(event.persisted){fav=readFavorites();render();return}
+ reset()
+})
